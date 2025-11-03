@@ -43,6 +43,11 @@ export const styles = css`
     background-size: cover;
   }
 
+  /* 当是主要房间实体时，设置背景为透明 */
+  .icon.main-room-entity {
+    --background-color-icon: none !important;
+  }
+
   /* State icon styling */
   .icon ha-state-icon {
     width: 50%;

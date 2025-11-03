@@ -82,6 +82,7 @@ export class RoomSummaryCard extends LitElement {
 
   /**
    * Returns the component's styles
+   * 获取组件的样式，用于渲染卡片的静态样式
    */
   static override get styles(): CSSResult {
     return styles;
@@ -89,6 +90,7 @@ export class RoomSummaryCard extends LitElement {
 
   /**
    * Sets up the card configuration
+   * 初始化卡片配置（在组件挂载时调用一次）
    * @param {Config} config - The card configuration
    */
   setConfig(config: Config) {
@@ -102,6 +104,7 @@ export class RoomSummaryCard extends LitElement {
 
   /**
    * Updates the card's state when Home Assistant state changes
+   * 当 Home Assistant 状态变化时，更新卡片的状态
    * @param {HomeAssistant} hass - The Home Assistant instance
    */
   set hass(hass: HomeAssistant) {
@@ -161,7 +164,7 @@ export class RoomSummaryCard extends LitElement {
   }
 
   public static async getStubConfig(hass: HomeAssistant): Promise<Config> {
-    // Get all area IDs and their friendly names
+    // 获取所有 area 的 ID 和 friendly name。Get all area IDs and their friendly names
     const areas = Object.entries(hass.areas);
 
     // Find the first area that has matching entities

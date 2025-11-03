@@ -7,6 +7,9 @@
   "source": "src/index.ts",
   "module": "dist/room-summary-card.js",
   "targets": {
+    "default": {
+      "distDir": "/root/hassio/homeassistant/www/room-summary-card"
+    },
     "module": {
       "includeNodeModules": true
     }
@@ -27,7 +30,7 @@
     "@testing-library/dom": "^10.4.1",
     "@trivago/prettier-plugin-sort-imports": "^5.2.2",
     "@types/chai": "^5.2.2",
-    "@types/jsdom": "^21.1.7",
+    "@types/jsdom": "^27.0.0",
     "@types/mocha": "^10.0.10",
     "@types/sinon": "^17.0.4",
     "chai": "^6.2.0",
@@ -48,6 +51,7 @@
     "async-memoize-one": "^1.1.9",
     "fast-deep-equal": "^3.1.3",
     "lit": "^3.3.1",
-    "memoize-one": "^6.0.0"
+    "memoize-one": "^6.0.0",
+    "yarn": "^1.22.22"
   }
 }

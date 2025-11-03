@@ -13,6 +13,7 @@ import type { Config } from '@type/config';
 import type { EntityInformation } from '@type/room';
 import { CSSResult, LitElement, html, nothing, type TemplateResult } from 'lit';
 import { property, state } from 'lit/decorators.js';
+import { classMap } from 'lit/directives/class-map.js';
 import { styles } from './styles';
 const equal = require('fast-deep-equal');
 
@@ -111,19 +112,26 @@ export class RoomStateIcon extends HassUpdateMixin(LitElement) {
     // If the icon should be completely hidden, return nothing
     if (hideIcon) return nothing;
 
-    const iconStyle = renderEntityIconStyles(
+    let iconStyle = renderEntityIconStyles(
       this.hass,
       this.entity,
       this.isActive,
     );
+
     const thresholdIcon = getThresholdIcon(this.entity);
     const showLabels =
       this._config && hasFeature(this._config, 'show_entity_labels');
 
+    // 使用 classMap 来动态添加类
+    const iconClasses = {
+      'icon': true,
+      'main-room-entity': this.isMainRoomEntity,
+    };
+
     return html`
       ${stylesToHostCss(this._config?.styles?.entity_icon)}
       <div
-        class="icon"
+        class=${classMap(iconClasses)}
         style=${iconStyle}
         @action=${handleClickAction(this, this.entity)}
         .actionHandler=${actionHandler(this.entity)}

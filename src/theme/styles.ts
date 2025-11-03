@@ -118,10 +118,10 @@ const gridLayoutStyles = css`
     grid-template-areas:
       'i i i e'
       'i i i e'
-      'r r . e'
-      'r r . e';
-    grid-template-columns: 1fr 1fr 1fr 1fr;
-    grid-template-rows: 1fr 1fr 1fr 1fr;
+      '. . . e'
+      '. . . e';
+    grid-template-columns: 1fr 1fr 1fr 120px;
+    grid-template-rows: 1fr 1fr 1fr;
     justify-items: center;
     aspect-ratio: 1/1;
     height: 100%;
@@ -131,25 +131,37 @@ const gridLayoutStyles = css`
 
   .text {
     cursor: pointer;
+    font-weight: bold;
   }
 
   .info {
     grid-area: i;
     width: 100%;
-    margin: 5% 0px 0px 10%;
+    margin: 10% 0px 0px 10%;
     container-type: inline-size;
+    position: relative;
+    left: 10px;
   }
 
   entity-collection {
     grid-area: e;
+    direction: rtl;
+    grid-auto-flow: column;
+    grid-template-rows: 1fr 1fr 1fr;
+    width: 100%;
+    grid-template-columns: 1fr 1fr 1fr;
+    padding: 5px;
+    gap: 2px;
   }
 
   /* Room area styling - Large square shape */
   room-state-icon[room] {
-    grid-area: r;
-    width: var(--user-room-icon-size, 150%);
+    width: var(--user-room-icon-size, 200px);
     aspect-ratio: 1 / 1;
     align-self: center;
+    position: absolute;
+    left: -60px;
+    bottom: -70px;
   }
 
   room-state-icon[room].hidden {
